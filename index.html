@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoja Interactiva - Empresas de Servicio y Manufactura</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0} body{font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#1f2937,#0f172a);color:#1f2937;padding:20px;user-select:none} input,textarea{user-select:text}.wrap{max-width:1100px;margin:auto;background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}.header{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;padding:28px;text-align:center;position:relative}.header h1{font-size:1.7rem;margin-bottom:8px}.header p{opacity:.95}.badge{position:absolute;right:18px;top:14px;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:20px;font-size:.8rem}.student{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;background:#f8fafc;padding:22px;border-bottom:4px solid #0d9488}.field label{display:block;font-weight:700;color:#0f766e;font-size:.82rem;margin-bottom:5px}.field input{width:100%;padding:10px;border:2px solid #cbd5e1;border-radius:9px;font:inherit}.progress{padding:14px 22px}.bar{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden}.fill{height:100%;width:0%;background:linear-gradient(90deg,#0d9488,#14b8a6);transition:.3s}.progress small{display:block;text-align:right;color:#64748b;margin-top:5px}.content{padding:26px}.notice{background:#ecfeff;border-left:6px solid #0d9488;border-radius:12px;padding:16px;margin-bottom:22px;line-height:1.5}.honesty{background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:14px;margin-bottom:22px}.honesty label{display:flex;gap:10px;align-items:flex-start;font-weight:600}.section{margin-bottom:28px}.section h2{background:linear-gradient(135deg,#0f766e,#0d9488);color:white;border-radius:12px;padding:13px 18px;font-size:1.08rem;margin-bottom:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:15px}.card h3{font-size:1rem;color:#0f766e;margin-bottom:8px} textarea{width:100%;min-height:85px;padding:11px;border:2px solid #cbd5e1;border-radius:10px;font:inherit;resize:vertical;line-height:1.45} textarea:focus,input:focus{outline:none;border-color:#0d9488;box-shadow:0 0 0 3px rgba(13,148,136,.15)}.counter{text-align:right;font-size:.75rem;color:#64748b;margin-top:4px}.compare{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}.compare th{background:#0f766e;color:#fff;padding:12px}.compare td{border:1px solid #e2e8f0;padding:10px;vertical-align:top}.compare textarea{min-height:70px}.question{background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:15px;margin-bottom:12px}.question b{color:#0f766e}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:0 26px 28px}.btn{border:none;border-radius:28px;padding:13px 26px;font-weight:800;cursor:pointer;color:#fff;font-size:1rem}.primary{background:linear-gradient(135deg,#0d9488,#0f766e)}.print{background:linear-gradient(135deg,#334155,#0f172a)}.reset{background:linear-gradient(135deg,#b91c1c,#7f1d1d)}.toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-120px);background:#b91c1c;color:#fff;padding:12px 24px;border-radius:30px;font-weight:700;box-shadow:0 6px 25px rgba(0,0,0,.3);z-index:9999;transition:.35s}.toast.show{transform:translate(-50%,0)}.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9998;align-items:center;justify-content:center}.modal-bg.show{display:flex}.modal{background:#fff;border-radius:18px;padding:30px;max-width:460px;width:90%;text-align:center}.modal h3{margin-bottom:10px;color:#0f766e}.modal p{line-height:1.5;margin-bottom:18px}.modal button{background:#0d9488;color:white;border:none;border-radius:25px;padding:10px 25px;font-weight:700;cursor:pointer}.security-panel{font-size:.8rem;color:#64748b;text-align:center;padding:0 26px 15px}@media(max-width:760px){.student,.grid{grid-template-columns:1fr}.compare,.compare tbody,.compare tr,.compare td,.compare th{display:block}.compare thead{display:none}.compare td:before{content:attr(data-label);display:block;font-weight:800;color:#0f766e;margin-bottom:5px}.content{padding:16px}}@media print{body{background:white;padding:0}.wrap{box-shadow:none;border-radius:0}.actions,.progress,.badge,.security-panel,.toast,.modal-bg{display:none!important}textarea{border:1px solid #999;min-height:70px}.header{background:#0f766e!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast">Acción bloqueada</div>
+  <div class="modal-bg" id="modal"><div class="modal"><h3 id="modalTitle">Aviso</h3><p id="modalText">Mensaje</p><button onclick="closeModal()">Entendido</button></div></div>
+
+  <main class="wrap" id="main">
+    <header class="header">
+      <div class="badge">🔒 Protección activa</div>
+      <h1>Hoja de Trabajo Interactiva</h1>
+      <p>Empresas de Servicio vs Empresas de Manufactura</p>
+    </header>
+
+    <section class="student">
+      <div class="field"><label>Nombre completo</label><input id="nombre" type="text" oninput="updateProgress()" autocomplete="off"></div>
+      <div class="field"><label>Grado</label><input id="grado" type="text" oninput="updateProgress()" autocomplete="off"></div>
+      <div class="field"><label>Fecha</label><input id="fecha" type="date" oninput="updateProgress()"></div>
+    </section>
+
+    <section class="progress"><div class="bar"><div class="fill" id="fill"></div></div><small id="progressText">0% completado</small></section>
+
+    <section class="content">
+      <div class="notice"><b>Instrucciones:</b> Elabora un cuadro comparativo sobre las similitudes y diferencias entre empresas de servicio y empresas de manufactura. Utiliza tus propias palabras y ejemplos reales.</div>
+      <div class="honesty"><label><input type="checkbox" id="honesty" onchange="updateProgress()"> Declaro que realizaré esta actividad con mis propias palabras sin copiar y pegar información de otras fuentes.</label></div>
+
+      <div class="section">
+        <h2>1. Empresas elegidas</h2>
+        <div class="grid">
+          <div class="card"><h3>Empresa de servicio</h3><textarea id="empServicio" maxlength="500" oninput="count(this,'cEmpS');updateProgress()" placeholder="Nombre, país y actividad principal..."></textarea><div class="counter"><span id="cEmpS">0</span>/500</div></div>
+          <div class="card"><h3>Empresa de manufactura</h3><textarea id="empManu" maxlength="500" oninput="count(this,'cEmpM');updateProgress()" placeholder="Nombre, país y producto principal..."></textarea><div class="counter"><span id="cEmpM">0</span>/500</div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>2. Cuadro comparativo</h2>
+        <table class="compare">
+          <thead><tr><th>Criterio</th><th>Empresa de servicio</th><th>Empresa de manufactura</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <h2>3. Análisis final</h2>
+        <div class="question"><b>1.</b> ¿Cuál de los dos tipos de empresa requiere mayor contacto directo con el cliente? Explica.</div>
+        <textarea id="analisis1" maxlength="700" oninput="count(this,'ca1');updateProgress()"></textarea><div class="counter"><span id="ca1">0</span>/700</div>
+        <br>
+        <div class="question"><b>2.</b> ¿Qué diferencias observas en la aplicación de planificación, organización, dirección y control?</div>
+        <textarea id="analisis2" maxlength="900" oninput="count(this,'ca2');updateProgress()"></textarea><div class="counter"><span id="ca2">0</span>/900</div>
+        <br>
+        <div class="question"><b>3.</b> Conclusión personal: ¿qué tipo de empresa te parece más compleja de administrar y por qué?</div>
+        <textarea id="analisis3" maxlength="900" oninput="count(this,'ca3');updateProgress()"></textarea><div class="counter"><span id="ca3">0</span>/900</div>
+      </div>
+    </section>
+
+    <div class="security-panel" id="securityPanel">Intentos bloqueados: 0 · Cambios de pestaña: 0</div>
+    <section class="actions">
+      <button class="btn primary" onclick="finishWork()">✅ Finalizar actividad</button>
+      <button class="btn print" onclick="printPDF()">🖨️ Imprimir / Guardar PDF</button>
+      <button class="btn reset" onclick="resetWork()">🔄 Reiniciar</button>
+    </section>
+  </main>
+
+<script>
+const criterios = [
+ 'Definición y propósito','Proceso de producción','Tangibilidad del producto o resultado','Participación del cliente','Ubicación y diseño del servicio/producto','Control de calidad','Inventario','Uso de tecnología','Ejemplo real guatemalteco','Ejemplo real internacional','Planificación','Organización','Dirección','Control'
+];
+const tbody = document.getElementById('tbody');
+criterios.forEach((c,i)=>{
+  tbody.insertAdjacentHTML('beforeend', `<tr><td data-label="Criterio"><b>${c}</b></td><td data-label="Servicio"><textarea id="s${i}" maxlength="500" oninput="count(this,'cs${i}');updateProgress()"></textarea><div class="counter"><span id="cs${i}">0</span>/500</div></td><td data-label="Manufactura"><textarea id="m${i}" maxlength="500" oninput="count(this,'cm${i}');updateProgress()"></textarea><div class="counter"><span id="cm${i}">0</span>/500</div></td></tr>`);
+});
+
+let blocked = 0, tabs = 0;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function modal(title,text){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function securityUpdate(){document.getElementById('securityPanel').textContent=`Intentos bloqueados: ${blocked} · Cambios de pestaña: ${tabs}`}
+function block(e,msg){e.preventDefault(); blocked++; securityUpdate(); showToast(msg||'Acción bloqueada durante la actividad')}
+
+document.addEventListener('contextmenu',e=>block(e,'Clic derecho bloqueado'));
+document.addEventListener('copy',e=>block(e,'Copiar bloqueado'));
+document.addEventListener('cut',e=>block(e,'Cortar bloqueado'));
+document.addEventListener('paste',e=>block(e,'Pegar bloqueado: escribe con tus propias palabras'));
+document.addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&['c','v','x','a','s','u','p'].includes(k)){block(e,'Atajo bloqueado durante la actividad')}
+  if(k==='f12'){block(e,'Inspección bloqueada')}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){tabs++;securityUpdate();}});
+window.addEventListener('beforeunload',e=>{e.preventDefault();e.returnValue='';});
+
+function count(el,id){document.getElementById(id).textContent=el.value.trim().length}
+function filled(id,min=20){const el=document.getElementById(id);return el && el.value.trim().length>=min}
+function updateProgress(){
+  const ids=['nombre','grado','fecha','empServicio','empManu','analisis1','analisis2','analisis3'];
+  criterios.forEach((_,i)=>{ids.push('s'+i,'m'+i)});
+  let done=0,total=ids.length+1;
+  ids.forEach(id=>{if(filled(id, id==='nombre'||id==='grado'||id==='fecha'?1:15)) done++;});
+  if(document.getElementById('honesty').checked) done++;
+  const pct=Math.round(done/total*100); document.getElementById('fill').style.width=pct+'%'; document.getElementById('progressText').textContent=pct+'% completado';
+  localStorage.setItem('servicioManufacturaData', JSON.stringify(collectData()));
+}
+function collectData(){const data={};document.querySelectorAll('input,textarea').forEach(el=>{if(el.type==='checkbox')data[el.id]=el.checked;else data[el.id]=el.value});return data}
+function loadData(){try{const data=JSON.parse(localStorage.getItem('servicioManufacturaData')||'{}');Object.entries(data).forEach(([id,val])=>{const el=document.getElementById(id);if(el){if(el.type==='checkbox')el.checked=val;else el.value=val;}});document.querySelectorAll('textarea').forEach(el=>{const span=el.parentElement.querySelector('.counter span')||document.getElementById('c'+el.id);});updateProgress();}catch(e){}}
+function validate(){
+ if(!document.getElementById('honesty').checked){modal('Declaración pendiente','Debes marcar la declaración de honestidad académica.');return false}
+ if(!filled('nombre',1)||!filled('grado',1)||!filled('fecha',1)){modal('Datos incompletos','Completa nombre, grado y fecha.');return false}
+ const required=['empServicio','empManu','analisis1','analisis2','analisis3']; criterios.forEach((_,i)=>required.push('s'+i,'m'+i));
+ const faltan=required.filter(id=>!filled(id,15));
+ if(faltan.length){modal('Actividad incompleta',`Faltan ${faltan.length} espacios por completar. Recuerda escribir respuestas con contenido.`);return false}
+ return true;
+}
+function finishWork(){if(validate()) modal('Actividad completada','Tu hoja está completa. Puedes imprimirla o guardarla como PDF desde el botón correspondiente.')}
+function printPDF(){if(validate()) window.print();}
+function resetWork(){if(confirm('¿Seguro que deseas borrar todo?')){localStorage.removeItem('servicioManufacturaData');location.reload();}}
+loadData();
+</script>
+</body>
+</html>
